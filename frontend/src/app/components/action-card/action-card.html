@@ -1,0 +1,19 @@
+<button
+  type="button"
+  [class]="cardClasses"
+  (click)="onAction()"
+>
+  <span [class]="iconClasses">
+    <i class="mdi text-[28px]" [class]="icon"></i>
+  </span>
+
+  <span class="min-w-0">
+    <span class="block text-lg font-semibold text-slate-900">
+      {{ title }}
+    </span>
+
+    <span class="mt-2 block text-sm leading-6 text-slate-500">
+      {{ description }}
+    </span>
+  </span>
+</button>

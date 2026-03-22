@@ -1,0 +1,129 @@
+<section
+  class="mt-6 rounded-[28px] border border-slate-200/70 bg-white/90 p-5 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.18)]"
+>
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+        Histórico
+      </p>
+
+      <h2 class="mt-2 text-xl font-semibold text-slate-900">
+        Histórico de entradas
+      </h2>
+
+      <p class="mt-2 text-sm text-slate-500">
+        Acompanhe as últimas entradas registradas no estoque.
+      </p>
+    </div>
+
+    <div class="w-full lg:max-w-sm">
+      <label class="sr-only" for="entry-search">Buscar entradas</label>
+      <input
+        id="entry-search"
+        type="text"
+        [value]="searchTerm"
+        (input)="onSearchInput($event)"
+        placeholder="Buscar por produto..."
+        class="h-11 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-500"
+      />
+    </div>
+  </div>
+
+  <div class="mt-6 overflow-x-auto">
+    <table class="min-w-full">
+      <thead>
+        <tr class="border-b border-slate-200">
+          <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+            Data
+          </th>
+          <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+            Entrada
+          </th>
+          <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+            Quantidade
+          </th>
+          <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+            Total
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr
+          *ngFor="let entry of entries; trackBy: trackById"
+          class="border-b border-slate-100 last:border-b-0"
+        >
+          <td class="px-4 py-4 text-sm text-slate-600">
+            {{ entry.date | date:'dd/MM/yyyy' }}
+          </td>
+
+          <td class="px-4 py-4">
+            <div class="text-sm font-semibold text-slate-900">
+              {{ entry.product }}
+            </div>
+
+            <div class="mt-1 text-xs text-slate-500" *ngIf="entry.note">
+              {{ entry.note }}
+            </div>
+          </td>
+
+          <td class="px-4 py-4 text-sm font-medium text-slate-700">
+            {{ entry.quantity }}
+          </td>
+
+          <td class="px-4 py-4 text-sm font-semibold text-slate-900">
+            {{ entry.total | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </td>
+        </tr>
+
+        <tr *ngIf="entries.length === 0">
+          <td colspan="4" class="px-4 py-10 text-center text-sm text-slate-500">
+            Nenhuma entrada encontrada.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-5 flex flex-col gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-3">
+      <span class="text-sm text-slate-500">Itens por página</span>
+
+      <select
+        [value]="pageSize"
+        (change)="onPageSizeSelect($event)"
+        class="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-emerald-500"
+      >
+        <option *ngFor="let option of pageSizeOptions" [value]="option">
+          {{ option }}
+        </option>
+      </select>
+    </div>
+
+    <div class="flex items-center justify-between gap-3 sm:justify-end">
+      <span class="text-sm text-slate-500">
+        Página {{ currentPage }} de {{ totalPages }}
+      </span>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          (click)="previousPage.emit()"
+          [disabled]="currentPage === 1"
+          class="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Anterior
+        </button>
+
+        <button
+          type="button"
+          (click)="nextPage.emit()"
+          [disabled]="currentPage === totalPages"
+          class="inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Próxima
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

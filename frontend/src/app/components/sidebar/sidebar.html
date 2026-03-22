@@ -1,0 +1,75 @@
+@if (isSidebarOpen) {
+  <button
+    type="button"
+    aria-label="Fechar menu lateral"
+    class="fixed inset-0 z-30 bg-slate-950/35 backdrop-blur-[2px] lg:hidden"
+    (click)="closeSidebar()"
+  ></button>
+}
+
+<aside
+  class="fixed inset-y-0 left-0 z-40 w-72 border-r border-slate-700/40 bg-slate-800 px-5 py-6 shadow-xl shadow-slate-900/15 transition-transform duration-300 lg:translate-x-0"
+  [class.translate-x-0]="isSidebarOpen"
+  [class.-translate-x-full]="!isSidebarOpen"
+>
+  <div class="flex h-full flex-col">
+    <button
+      type="button"
+      class="absolute right-4 top-4 inline-flex size-10 items-center justify-center rounded-2xl border border-slate-600/40 bg-slate-700/40 text-slate-200 lg:hidden"
+      (click)="closeSidebar()"
+    >
+      ✕
+    </button>
+
+    <div class="border-b border-slate-700/60 pb-6 text-center">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-300">
+        Orestra Mercado
+      </p>
+    </div>
+
+    <nav class="mt-6 space-y-2">
+      @for (item of menuItems; track item.key) {
+        <button
+          type="button"
+          class="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-medium transition"
+          (click)="selectMenu(item.key)"
+          [class.border]="activeMenu === item.key"
+          [class.border-emerald-400/20]="activeMenu === item.key"
+          [class.bg-emerald-400/10]="activeMenu === item.key"
+          [class.text-white]="activeMenu === item.key"
+          [class.border-transparent]="activeMenu !== item.key"
+          [class.bg-transparent]="activeMenu !== item.key"
+          [class.text-slate-300]="activeMenu !== item.key"
+          [class.hover:bg-slate-700/40]="activeMenu !== item.key"
+        >
+          <span
+            class="flex size-9 shrink-0 items-center justify-center rounded-xl text-lg transition"
+            [class.bg-emerald-400/10]="activeMenu === item.key"
+            [class.text-emerald-300]="activeMenu === item.key"
+            [class.bg-slate-700/50]="activeMenu !== item.key"
+            [class.text-slate-300]="activeMenu !== item.key"
+          >
+            <i class="mdi" [ngClass]="item.icon"></i>
+          </span>
+
+          <span>{{ item.label }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="mt-auto border-t border-slate-700/60 pt-5">
+      <div class="flex items-center gap-3 rounded-2xl bg-slate-700/35 px-3 py-3">
+        <div
+          class="flex size-12 shrink-0 items-center justify-center rounded-full border border-slate-600/40 bg-slate-700 text-sm font-semibold text-white"
+        >
+          {{ userInitials }}
+        </div>
+
+        <div class="min-w-0">
+          <p class="truncate text-sm font-semibold text-white">{{ userName }}</p>
+          <p class="text-xs text-slate-400">{{ userRole }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>

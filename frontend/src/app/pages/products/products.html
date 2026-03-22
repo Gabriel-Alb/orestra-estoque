@@ -1,0 +1,42 @@
+<div class="min-h-screen bg-[#f5f7fb] text-slate-900">
+  <div
+    class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.06),_transparent_30%),linear-gradient(to_bottom,_#f8fafc,_#eef2f7)]"
+  >
+    <main class="px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+      <app-header [eyebrow]="'Controle de estoque'" [title]="'Produtos'"></app-header>
+
+      <section class="mt-6">
+        <app-category-card
+          [eyebrow]="'Distribuição'"
+          [title]="'Estoque por categoria'"
+          [categories]="categories"
+        ></app-category-card>
+      </section>
+
+      <app-product-table
+        [searchTerm]="searchTerm"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizeOptions"
+        [currentPage]="currentPage"
+        [totalPages]="totalPages"
+        [products]="paginatedProducts"
+        (searchChange)="onSearch($event)"
+        (create)="createProduct()"
+        (edit)="openEditProduct($event)"
+        (disable)="disableProduct($event)"
+        (pageSizeChange)="onPageSizeChange($event)"
+        (previousPage)="goToPreviousPage()"
+        (nextPage)="goToNextPage()"
+      ></app-product-table>
+    </main>
+  </div>
+</div>
+
+<app-product-modal
+  [isOpen]="isProductModalOpen"
+  [isEditMode]="isEditMode"
+  [productForm]="productForm"
+  [categoryOptions]="categoryOptions"
+  (close)="closeProductModal()"
+  (save)="saveProduct($event)"
+></app-product-modal>

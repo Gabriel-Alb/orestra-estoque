@@ -1,0 +1,45 @@
+<div class="min-h-screen bg-[#f5f7fb] text-slate-900">
+  <div
+    class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.06),_transparent_30%),linear-gradient(to_bottom,_#f8fafc,_#eef2f7)]"
+  >
+    <main class="px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+      <app-header
+        [eyebrow]="'Painel principal'"
+        [title]="'Dashboard'"
+      ></app-header>
+
+      <section class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
+        <div class="lg:col-span-5">
+          <app-category-card
+            [eyebrow]="'Distribuição'"
+            [title]="'Estoque por categoria'"
+            [categories]="categories"
+          ></app-category-card>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          @for (stat of stats; track stat.label) {
+            <app-stat-card
+              [label]="stat.label"
+              [value]="stat.value"
+              [helper]="stat.helper"
+              [variation]="stat.variation"
+              [positive]="stat.positive"
+            ></app-stat-card>
+          }
+        </div>
+      </section>
+
+      <section class="mt-5">
+        <app-movement-chart
+          [eyebrow]="'Movimentação semanal'"
+          [title]="'Entradas x saídas'"
+          [description]="'Comparativo da movimentação de estoque ao longo da semana.'"
+          [inputLabel]="'Entradas'"
+          [outputLabel]="'Saídas'"
+          [days]="weeklyMovement"
+        ></app-movement-chart>
+      </section>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="min-h-screen bg-[#f5f7fb] text-slate-900">
+  <div
+    class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.06),_transparent_30%),linear-gradient(to_bottom,_#f8fafc,_#eef2f7)]"
+  >
+    <main class="px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+      <app-header
+        [eyebrow]="'Controle de estoque'"
+        [title]="'Registro de entradas'"
+      ></app-header>
+
+      <section class="mt-6">
+        <div class="grid gap-4 lg:grid-cols-2">
+          <app-action-card
+            [title]="'Nova entrada'"
+            [description]="'Registre uma nova entrada de item ou lote no estoque.'"
+            [icon]="'mdi-plus'"
+            [variant]="'primary'"
+            (action)="createEntry()"
+          ></app-action-card>
+
+          <app-action-card
+            [title]="'Novo produto'"
+            [description]="'Cadastre um novo produto antes de registrar a movimentação.'"
+            [icon]="'mdi-package-variant-closed-plus'"
+            [variant]="'neutral'"
+            (action)="createProduct()"
+          ></app-action-card>
+        </div>
+      </section>
+
+      <app-stock-status-card
+        [items]="stockStatusItems"
+      ></app-stock-status-card>
+
+      <app-entries-table
+        [entries]="paginatedEntries"
+        [searchTerm]="searchTerm"
+        [pageSize]="pageSize"
+        [currentPage]="currentPage"
+        [totalPages]="totalPages"
+        [pageSizeOptions]="pageSizeOptions"
+        (search)="onSearch($event)"
+        (pageSizeChange)="onPageSizeSelect($event)"
+        (previousPage)="goToPreviousPage()"
+        (nextPage)="goToNextPage()"
+        (edit)="openEditEntry($event)"
+        (deleteEntry)="onDelete($event)"
+      ></app-entries-table>
+    </main>
+  </div>
+</div>
+
+<app-entry-modal
+  [isOpen]="isEntryModalOpen"
+  [isEditMode]="isEntryEditMode"
+  [entryForm]="entryForm"
+  [productOptions]="productOptions"
+  (close)="closeEntryModal()"
+  (save)="saveEntry($event)"
+  (createProduct)="openCreateProductFromEntry()"
+></app-entry-modal>
+
+<app-product-modal
+  [isOpen]="isProductModalOpen"
+  [isEditMode]="isEditMode"
+  [productForm]="productForm"
+  [categoryOptions]="categoryOptions"
+  (close)="closeProductModal()"
+  (save)="saveProduct($event)"
+></app-product-modal>

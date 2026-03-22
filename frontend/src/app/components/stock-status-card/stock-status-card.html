@@ -1,0 +1,143 @@
+<article class="mt-6 rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900">Monitoramento</h2>
+      <p class="mt-2 text-sm text-slate-500">
+        Acompanhe os produtos com estoque baixo, moderado e saudável.
+      </p>
+    </div>
+
+    <div class="w-full sm:w-[260px]">
+      <select
+        class="h-12 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-sm font-medium text-slate-700 outline-none transition focus:border-emerald-300 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+        [value]="activeFilter"
+        (change)="onFilterChange($any($event.target).value)"
+      >
+        <option value="low">Estoque baixo</option>
+        <option value="moderate">Estoque moderado</option>
+        <option value="good">Estoque bom</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-5 overflow-hidden rounded-2xl border border-slate-200">
+    <table class="w-full table-fixed border-separate border-spacing-0">
+      <thead>
+        <tr class="bg-slate-50">
+          <th
+            class="w-[18%] border-b border-slate-200 px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Código
+          </th>
+          <th
+            class="w-[38%] border-b border-slate-200 px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Produto
+          </th>
+          <th
+            class="w-[18%] border-b border-slate-200 px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Qtd.
+          </th>
+          <th
+            class="w-[26%] border-b border-slate-200 px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Situação
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of paginatedItems; track trackByCode($index, item)) {
+          <tr class="transition" [ngClass]="getRowClass(item.status)">
+            <td
+              class="border-b border-slate-100 px-4 py-4 text-left text-sm font-semibold text-slate-700"
+            >
+              {{ item.code }}
+            </td>
+
+            <td class="border-b border-slate-100 px-4 py-4 text-left">
+              <p class="truncate text-sm font-semibold text-slate-900">
+                {{ item.name }}
+              </p>
+            </td>
+
+            <td
+              class="border-b border-slate-100 px-4 py-4 text-center text-sm font-medium text-slate-700"
+            >
+              {{ item.quantity }}
+            </td>
+
+            <td class="border-b border-slate-100 px-4 py-4 text-center">
+              <span
+                class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold"
+                [ngClass]="getBadgeClass(item.status)"
+              >
+                {{ item.statusLabel }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="px-4 py-8 text-center">
+              <p class="text-sm font-medium text-slate-700">
+                {{ getEmptyTitle() }}
+              </p>
+              <p class="mt-1 text-sm text-slate-500">
+                {{ getEmptyDescription() }}
+              </p>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div
+      class="flex flex-col gap-3 border-t border-slate-200 bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex items-center gap-3">
+        <span class="text-sm font-medium text-slate-600">Exibir</span>
+
+        <select
+          class="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-emerald-300 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+          [value]="pageSize"
+          (change)="onPageSizeSelect($any($event.target).value)"
+        >
+          @for (size of pageSizeOptions; track size) {
+            <option [value]="size">{{ size }}</option>
+          }
+        </select>
+
+        <span class="text-sm text-slate-500">por página</span>
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+          (click)="goToPreviousPage()"
+          [disabled]="currentPage === 1"
+          aria-label="Página anterior"
+          title="Página anterior"
+        >
+          <i class="mdi mdi-chevron-left text-lg"></i>
+        </button>
+
+        <span class="text-sm font-medium text-slate-700">
+          Página {{ currentPage }} de {{ totalPages }}
+        </span>
+
+        <button
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 transition hover:bg-slate-300 disabled:cursor-not-allowed disabled:opacity-50"
+          (click)="goToNextPage()"
+          [disabled]="currentPage === totalPages"
+          aria-label="Próxima página"
+          title="Próxima página"
+        >
+          <i class="mdi mdi-chevron-right text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</article>

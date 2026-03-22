@@ -1,0 +1,14 @@
+<app-sidebar
+  [isSidebarOpen]="isSidebarOpen"
+  [activeMenu]="activeMenu"
+  [menuItems]="menuItems"
+  [userInitials]="'GA'"
+  [userName]="'Gabriel Albuquerque'"
+  [userRole]="'Perfil administrador'"
+  (close)="closeSidebar()"
+  (menuChange)="setActiveMenu($event)"
+></app-sidebar>
+
+<div class="lg:pl-72">
+  <router-outlet></router-outlet>
+</div>
