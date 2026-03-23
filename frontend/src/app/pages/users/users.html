@@ -1,0 +1,33 @@
+<div class="min-h-screen bg-[#f5f7fb] text-slate-900">
+  <div
+    class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.06),_transparent_30%),linear-gradient(to_bottom,_#f8fafc,_#eef2f7)]"
+  >
+    <main class="px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
+      <app-header [eyebrow]="'Administração'" [title]="'Cadastro de usuários'"></app-header>
+
+      <app-user-form-card
+        [userForm]="userForm"
+        [isEditing]="isEditing"
+        [feedbackMessage]="feedbackMessage"
+        [roleOptions]="roleOptions"
+        (submitForm)="onSubmit()"
+        (phoneInputChange)="onPhoneInput($event)"
+      ></app-user-form-card>
+
+      <app-user-table
+        [searchTerm]="searchTerm"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizeOptions"
+        [currentPage]="currentPage"
+        [totalPages]="totalPages"
+        [users]="paginatedUsers"
+        (searchChange)="onSearch($event)"
+        (edit)="onEdit($event)"
+        (disable)="onDisable($event)"
+        (pageSizeChange)="onPageSizeSelect($event)"
+        (previousPage)="goToPreviousPage()"
+        (nextPage)="goToNextPage()"
+      ></app-user-table>
+    </main>
+  </div>
+</div>

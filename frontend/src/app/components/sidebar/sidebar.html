@@ -58,17 +58,52 @@
     </nav>
 
     <div class="mt-auto border-t border-slate-700/60 pt-5">
-      <div class="flex items-center gap-3 rounded-2xl bg-slate-700/35 px-3 py-3">
-        <div
-          class="flex size-12 shrink-0 items-center justify-center rounded-full border border-slate-600/40 bg-slate-700 text-sm font-semibold text-white"
+      <div class="relative">
+        <button
+          type="button"
+          class="flex w-full items-center gap-3 rounded-2xl bg-slate-700/35 px-3 py-3 text-left transition hover:bg-slate-700/55"
+          aria-haspopup="true"
+          [attr.aria-expanded]="isUserMenuOpen"
+          (click)="toggleUserMenu($event)"
         >
-          {{ userInitials }}
-        </div>
+          <div
+            class="flex size-12 shrink-0 items-center justify-center rounded-full border border-slate-600/40 bg-slate-700 text-sm font-semibold text-white"
+          >
+            {{ userInitials }}
+          </div>
 
-        <div class="min-w-0">
-          <p class="truncate text-sm font-semibold text-white">{{ userName }}</p>
-          <p class="text-xs text-slate-400">{{ userRole }}</p>
-        </div>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-semibold text-white">{{ userName }}</p>
+            <p class="text-xs text-slate-400">{{ userRole }}</p>
+          </div>
+
+
+        </button>
+
+        @if (isUserMenuOpen) {
+          <div
+            class="absolute bottom-full left-0 right-0 z-50 mb-3 rounded-2xl border border-slate-600/40 bg-slate-900/95 p-2 shadow-2xl shadow-slate-950/30 backdrop-blur"
+            (click)="$event.stopPropagation()"
+          >
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-slate-200 transition hover:bg-slate-700/50"
+              (click)="handleAddUser()"
+            >
+              <i class="mdi mdi-account-plus-outline text-base text-emerald-300"></i>
+              <span>Adicionar usuário</span>
+            </button>
+
+            <button
+              type="button"
+              class="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-red-300 transition hover:bg-red-500/10"
+              (click)="handleLogout()"
+            >
+              <i class="mdi mdi-logout text-base"></i>
+              <span>Sair</span>
+            </button>
+          </div>
+        }
       </div>
     </div>
   </div>

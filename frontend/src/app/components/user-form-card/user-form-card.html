@@ -1,0 +1,102 @@
+<section
+  class="mt-8 rounded-[28px] border border-slate-200/70 bg-white/90 p-6 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.35)] backdrop-blur sm:p-7"
+>
+  <form [formGroup]="userForm" (ngSubmit)="submitForm.emit()">
+    <div class="grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-2">
+      <div class="md:col-span-2">
+        <label for="fullName" class="mb-2.5 block text-sm font-semibold text-slate-700">
+          Nome completo
+        </label>
+
+        <input
+          id="fullName"
+          type="text"
+          formControlName="fullName"
+          placeholder="Digite o nome completo"
+          class="h-12 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-300 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+        />
+
+        @if (userForm.get('fullName')?.touched && userForm.get('fullName')?.invalid) {
+          <p class="mt-2 text-xs font-medium text-rose-600">
+            Informe um nome válido.
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="email" class="mb-2.5 block text-sm font-semibold text-slate-700">
+          E-mail
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="nome@empresa.com"
+          class="h-12 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-300 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+        />
+
+        @if (userForm.get('email')?.touched && userForm.get('email')?.invalid) {
+          <p class="mt-2 text-xs font-medium text-rose-600">
+            Informe um e-mail válido.
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="phone" class="mb-2.5 block text-sm font-semibold text-slate-700">
+          Telefone
+        </label>
+
+        <input
+          id="phone"
+          type="text"
+          formControlName="phone"
+          placeholder="(11) 99999-9999"
+          maxlength="15"
+          class="h-12 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-300 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+          (input)="phoneInputChange.emit($any($event.target).value)"
+        />
+
+        @if (userForm.get('phone')?.touched && userForm.get('phone')?.invalid) {
+          <p class="mt-2 text-xs font-medium text-rose-600">
+            Informe um telefone válido.
+          </p>
+        }
+      </div>
+
+      <div class="md:max-w-[320px]">
+        <label for="role" class="mb-2.5 block text-sm font-semibold text-slate-700">
+          Perfil
+        </label>
+
+        <select
+          id="role"
+          formControlName="role"
+          class="h-12 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-emerald-300 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+        >
+          @for (role of roleOptions; track role.value) {
+            <option [value]="role.value">{{ role.label }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (feedbackMessage) {
+      <div
+        class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm font-medium text-emerald-800"
+      >
+        {{ feedbackMessage }}
+      </div>
+    }
+
+    <div class="mt-7 flex justify-end">
+      <button
+        type="submit"
+        class="inline-flex h-12 min-w-[160px] items-center justify-center rounded-2xl bg-emerald-600 px-6 text-sm font-semibold text-white transition hover:bg-emerald-700"
+      >
+        {{ isEditing ? 'Salvar' : 'Cadastrar' }}
+      </button>
+    </div>
+  </form>
+</section>
