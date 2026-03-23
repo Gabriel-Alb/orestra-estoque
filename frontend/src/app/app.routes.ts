@@ -4,6 +4,7 @@ import { DashboardComponent } from './pages/dashboard/dashboard';
 import { ProductsComponent } from './pages/products/products';
 import { EntriesComponent } from './pages/entries/entries';
 import { LoginComponent } from './pages/login/login';
+import { UsersComponent } from './pages/users/users';
 
 export const routes: Routes = [
   {
@@ -30,6 +31,10 @@ export const routes: Routes = [
       {
         path: 'entries',
         component: EntriesComponent,
+      },
+      {
+        path: 'usuarios',
+        component: UsersComponent,
       },
     ],
   },

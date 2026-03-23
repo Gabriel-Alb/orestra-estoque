@@ -1,0 +1,189 @@
+<section
+  class="mt-8 rounded-[28px] border border-slate-200/70 bg-white/90 p-6 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.35)] backdrop-blur sm:p-7"
+>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="space-y-1.5">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-emerald-600">
+        Usuários
+      </p>
+      <h2 class="text-lg font-semibold text-slate-900">Tabela de usuários</h2>
+    </div>
+
+    <div class="relative w-full sm:w-[260px]">
+      <i
+        class="mdi mdi-magnify pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-base text-slate-400"
+      ></i>
+
+      <input
+        type="text"
+        placeholder="Pesquisar usuário..."
+        class="h-12 w-full rounded-2xl border border-slate-300 bg-slate-50 pl-4 pr-10 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-300 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+        [value]="searchTerm"
+        (input)="searchChange.emit($any($event.target).value)"
+      />
+    </div>
+  </div>
+
+  <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+    <table class="w-full table-fixed border-separate border-spacing-0">
+      <thead>
+        <tr class="bg-slate-50">
+          <th
+            class="border-b border-slate-200 px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Código
+          </th>
+          <th
+            class="border-b border-slate-200 px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Usuário
+          </th>
+          <th
+            class="border-b border-slate-200 px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Contato
+          </th>
+          <th
+            class="border-b border-slate-200 px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Perfil
+          </th>
+          <th
+            class="border-b border-slate-200 px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Status
+          </th>
+          <th
+            class="border-b border-slate-200 px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+          >
+            Ações
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (user of users; track trackByCode($index, user)) {
+          <tr class="transition hover:bg-slate-50/70">
+            <td
+              class="border-b border-slate-100 px-4 py-4 text-left text-sm font-semibold text-slate-700"
+            >
+              {{ user.code }}
+            </td>
+
+            <td class="border-b border-slate-100 px-4 py-4 text-left">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-semibold text-slate-900">
+                  {{ user.fullName }}
+                </p>
+              </div>
+            </td>
+
+            <td class="border-b border-slate-100 px-4 py-4 text-left">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-medium leading-5 text-slate-700">
+                  {{ user.email }}
+                </p>
+                <p class="mt-0.5 truncate text-xs text-slate-500">
+                  {{ user.phone }}
+                </p>
+              </div>
+            </td>
+
+            <td
+              class="border-b border-slate-100 px-4 py-4 text-center text-sm font-medium text-slate-700"
+            >
+              {{ getRoleLabel(user.role) }}
+            </td>
+
+            <td class="border-b border-slate-100 px-4 py-4 text-center">
+              <span
+                class="inline-flex min-w-[96px] items-center justify-center rounded-full px-3.5 py-1.5 text-xs font-semibold"
+                [ngClass]="getStatusClasses(user.status)"
+              >
+                {{ getStatusLabel(user.status) }}
+              </span>
+            </td>
+
+            <td class="border-b border-slate-100 px-4 py-4">
+              <div class="flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-300 bg-amber-100 text-amber-800 transition hover:bg-amber-200"
+                  (click)="edit.emit(user)"
+                  [attr.aria-label]="'Editar ' + user.fullName"
+                  title="Editar usuário"
+                >
+                  <i class="mdi mdi-pencil-outline text-base"></i>
+                </button>
+
+                <button
+                  type="button"
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600 transition hover:bg-rose-100"
+                  (click)="disable.emit(user)"
+                  [attr.aria-label]="'Desativar ' + user.fullName"
+                  title="Desativar usuário"
+                >
+                  <i class="mdi mdi-lock-outline text-base"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="px-4 py-10 text-center text-sm text-slate-500">
+              Nenhum usuário encontrado.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div
+      class="flex flex-col gap-3 border-t border-slate-200 bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex items-center gap-3">
+        <span class="text-sm font-medium text-slate-600">Exibir</span>
+
+        <select
+          class="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-emerald-300 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+          [value]="pageSize"
+          (change)="pageSizeChange.emit($any($event.target).value)"
+        >
+          @for (size of pageSizeOptions; track size) {
+            <option [value]="size">{{ size }}</option>
+          }
+        </select>
+
+        <span class="text-sm text-slate-500">por página</span>
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+          (click)="previousPage.emit()"
+          [disabled]="currentPage === 1"
+          aria-label="Página anterior"
+          title="Página anterior"
+        >
+          <i class="mdi mdi-chevron-left text-lg"></i>
+        </button>
+
+        <span class="text-sm font-medium text-slate-700">
+          Página {{ currentPage }} de {{ totalPages }}
+        </span>
+
+        <button
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 transition hover:bg-slate-300 disabled:cursor-not-allowed disabled:opacity-50"
+          (click)="nextPage.emit()"
+          [disabled]="currentPage === totalPages"
+          aria-label="Próxima página"
+          title="Próxima página"
+        >
+          <i class="mdi mdi-chevron-right text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
